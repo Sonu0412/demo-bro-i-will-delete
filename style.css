@@ -1,0 +1,7 @@
+body { margin:0; font-family: Arial, sans-serif; }
+#ui { position: fixed; left: 12px; top: 12px; z-index: 10; }
+#ui button { margin: 6px; padding: 8px 12px; font-size: 14px; }
+#panel, #quizPanel { background: rgba(255,255,255,0.95); padding: 12px; border-radius: 8px; max-width: 320px; }
+.hidden { display: none; }
+#quizOptions button { display: block; margin: 6px 0; width: 100%; }
+#quizResult { margin-top: 8px; font-weight: bold; }

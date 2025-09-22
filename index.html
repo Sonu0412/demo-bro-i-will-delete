@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Medicinal Plants VR — Prototype</title>
+  <meta name="description" content="A small A-Frame WebVR prototype for learning medicinal plants">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+<body>
+  <div id="ui">
+    <button id="startBtn">Start Experience</button>
+    <button id="quizBtn">Start Quiz</button>
+    <div id="panel" class="hidden">
+      <h2 id="plantName"></h2>
+      <p id="plantDesc"></p>
+      <button id="closePanel">Close</button>
+    </div>
+    <div id="quizPanel" class="hidden">
+      <h2 id="quizQuestion"></h2>
+      <div id="quizOptions"></div>
+      <div id="quizResult"></div>
+      <button id="endQuiz">End Quiz</button>
+    </div>
+  </div>
+
+  <a-scene background="color: #88c" embedded>
+    <a-assets>
+      <!-- placeholder assets can be added here -->
+    </a-assets>
+
+    <!-- Camera with cursor for gaze interaction (works on Cardboard & desktop) -->
+    <a-entity id="cameraRig">
+      <a-entity id="camera"
+                camera
+                position="0 1.6 0"
+                wasd-controls
+                look-controls>
+        <a-entity cursor="fuse: true; fuseTimeout: 800"
+                  position="0 0 -1"
+                  geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.02"
+                  material="shader: flat; opacity: 0.9"
+                  raycaster="objects: .interactive">
+        </a-entity>
+      </a-entity>
+    </a-entity>
+
+    <!-- Ground and environment -->
+    <a-plane rotation="-90 0 0" width="40" height="40" color="#4CAF50"></a-plane>
+    <a-sky color="#D0F1FF"></a-sky>
+
+    <!-- Plants (represented with simple models: cylinder + sphere leaves) -->
+    <a-entity id="plantsRoot">
+      <!-- Plant 1: Tulsi (Holy basil) -->
+      <a-entity class="plant interactive" id="plant1" position="-3 0 -6">
+        <a-cylinder height="0.5" radius="0.2" color="#7B3F00" position="0 0.25 0"></a-cylinder>
+        <a-sphere radius="0.9" position="0 1.1 0" color="#2E8B57" scale="1 0.6 1"></a-sphere>
+      </a-entity>
+
+      <!-- Plant 2: Aloe Vera -->
+      <a-entity class="plant interactive" id="plant2" position="0 0 -8">
+        <a-cylinder height="0.4" radius="0.2" color="#7B3F00" position="0 0.2 0"></a-cylinder>
+        <a-cone height="1.2" radius-bottom="1.0" radius-top="0.2" position="0 1.1 0" rotation="0 0 0" color="#3CB371"></a-cone>
+      </a-entity>
+
+      <!-- Plant 3: Neem -->
+      <a-entity class="plant interactive" id="plant3" position="3 0 -6">
+        <a-cylinder height="0.6" radius="0.25" color="#6b3a10" position="0 0.3 0"></a-cylinder>
+        <a-sphere radius="1.1" position="0 1.2 0" color="#2E8B57" scale="1 0.7 1"></a-sphere>
+      </a-entity>
+    </a-entity>
+
+    <!-- Invisible triggers for interaction (for desktop click as well) -->
+    <a-entity id="triggers">
+      <a-box id="t1" class="interactive" position="-3 1 -6" depth="0.5" height="1.8" width="1.8" opacity="0" visible="false"></a-box>
+      <a-box id="t2" class="interactive" position="0 1 -8" depth="0.5" height="1.8" width="1.8" opacity="0" visible="false"></a-box>
+      <a-box id="t3" class="interactive" position="3 1 -6" depth="0.5" height="1.8" width="1.8" opacity="0" visible="false"></a-box>
+    </a-entity>
+
+  </a-scene>
+
+  <script src="script.js"></script>
+</body>
+</html>
